@@ -7,15 +7,21 @@ namespace Chunkify\Projects;
 use Chunkify\Core\Attributes\Optional;
 use Chunkify\Core\Concerns\SdkModel;
 use Chunkify\Core\Contracts\BaseModel;
+use Chunkify\Projects\PlayerAppearanceParams\Brand;
+use Chunkify\Projects\PlayerAppearanceParams\Watermark;
 
 /**
+ * @phpstan-import-type BrandShape from \Chunkify\Projects\PlayerAppearanceParams\Brand
  * @phpstan-import-type PlayerPaletteParamsShape from \Chunkify\Projects\PlayerPaletteParams
+ * @phpstan-import-type WatermarkShape from \Chunkify\Projects\PlayerAppearanceParams\Watermark
  *
  * @phpstan-type PlayerAppearanceParamsShape = array{
+ *   brand?: null|Brand|BrandShape,
  *   dark?: null|PlayerPaletteParams|PlayerPaletteParamsShape,
  *   hiddenControls?: list<PlayerControl|value-of<PlayerControl>>|null,
  *   light?: null|PlayerPaletteParams|PlayerPaletteParamsShape,
  *   mode?: null|PlayerThemeMode|value-of<PlayerThemeMode>,
+ *   watermark?: null|Watermark|WatermarkShape,
  * }
  */
 final class PlayerAppearanceParams implements BaseModel
@@ -24,13 +30,19 @@ final class PlayerAppearanceParams implements BaseModel
     use SdkModel;
 
     /**
+     * Brand specifies a logo shown in the control bar. Omit for no logo.
+     */
+    #[Optional]
+    public ?Brand $brand;
+
+    /**
      * Dark specifies the player colours in dark mode. Omit to use the default dark colours.
      */
     #[Optional]
     public ?PlayerPaletteParams $dark;
 
     /**
-     * HiddenControls lists the player buttons to hide. Defaults to an empty list.
+     * HiddenControls lists the player buttons to hide. Defaults to ["pip"].
      * Other buttons appear when the browser and video support them.
      *
      * @var list<value-of<PlayerControl>>|null $hiddenControls
@@ -53,6 +65,12 @@ final class PlayerAppearanceParams implements BaseModel
     #[Optional(enum: PlayerThemeMode::class)]
     public ?string $mode;
 
+    /**
+     * Watermark specifies a logo shown over the video. Omit for no watermark.
+     */
+    #[Optional]
+    public ?Watermark $watermark;
+
     public function __construct()
     {
         $this->initialize();
@@ -63,23 +81,42 @@ final class PlayerAppearanceParams implements BaseModel
      *
      * You must use named parameters to construct any parameters with a default value.
      *
+     * @param Brand|BrandShape|null $brand
      * @param PlayerPaletteParams|PlayerPaletteParamsShape|null $dark
      * @param list<PlayerControl|value-of<PlayerControl>>|null $hiddenControls
      * @param PlayerPaletteParams|PlayerPaletteParamsShape|null $light
      * @param PlayerThemeMode|value-of<PlayerThemeMode>|null $mode
+     * @param Watermark|WatermarkShape|null $watermark
      */
     public static function with(
+        Brand|array|null $brand = null,
         PlayerPaletteParams|array|null $dark = null,
         ?array $hiddenControls = null,
         PlayerPaletteParams|array|null $light = null,
         PlayerThemeMode|string|null $mode = null,
+        Watermark|array|null $watermark = null,
     ): self {
         $self = new self;
 
+        null !== $brand && $self['brand'] = $brand;
         null !== $dark && $self['dark'] = $dark;
         null !== $hiddenControls && $self['hiddenControls'] = $hiddenControls;
         null !== $light && $self['light'] = $light;
         null !== $mode && $self['mode'] = $mode;
+        null !== $watermark && $self['watermark'] = $watermark;
+
+        return $self;
+    }
+
+    /**
+     * Brand specifies a logo shown in the control bar. Omit for no logo.
+     *
+     * @param Brand|BrandShape $brand
+     */
+    public function withBrand(Brand|array $brand): self
+    {
+        $self = clone $this;
+        $self['brand'] = $brand;
 
         return $self;
     }
@@ -98,7 +135,7 @@ final class PlayerAppearanceParams implements BaseModel
     }
 
     /**
-     * HiddenControls lists the player buttons to hide. Defaults to an empty list.
+     * HiddenControls lists the player buttons to hide. Defaults to ["pip"].
      * Other buttons appear when the browser and video support them.
      *
      * @param list<PlayerControl|value-of<PlayerControl>> $hiddenControls
@@ -134,6 +171,19 @@ final class PlayerAppearanceParams implements BaseModel
     {
         $self = clone $this;
         $self['mode'] = $mode;
+
+        return $self;
+    }
+
+    /**
+     * Watermark specifies a logo shown over the video. Omit for no watermark.
+     *
+     * @param Watermark|WatermarkShape $watermark
+     */
+    public function withWatermark(Watermark|array $watermark): self
+    {
+        $self = clone $this;
+        $self['watermark'] = $watermark;
 
         return $self;
     }

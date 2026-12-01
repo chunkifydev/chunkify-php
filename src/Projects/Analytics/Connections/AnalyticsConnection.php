@@ -48,7 +48,7 @@ final class AnalyticsConnection implements BaseModel
     public \DateTimeInterface $createdAt;
 
     /**
-     * DefaultForDashboard selects this connection for Chunkify dashboard players, public previews, the playground and newly generated snippets. It does not change existing external players. At most one connection per project is selected.
+     * DefaultForDashboard selects this connection for Chunkify dashboard players, public previews, the Player page and newly generated snippets. It does not change existing external players. At most one connection per project is selected.
      */
     #[Required('default_for_dashboard')]
     public bool $defaultForDashboard;
@@ -224,7 +224,7 @@ final class AnalyticsConnection implements BaseModel
     }
 
     /**
-     * DefaultForDashboard selects this connection for Chunkify dashboard players, public previews, the playground and newly generated snippets. It does not change existing external players. At most one connection per project is selected.
+     * DefaultForDashboard selects this connection for Chunkify dashboard players, public previews, the Player page and newly generated snippets. It does not change existing external players. At most one connection per project is selected.
      */
     public function withDefaultForDashboard(bool $defaultForDashboard): self
     {
