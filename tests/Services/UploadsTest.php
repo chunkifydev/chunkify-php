@@ -6,6 +6,7 @@ use Chunkify\Client;
 use Chunkify\Core\Util;
 use Chunkify\PaginatedResults;
 use Chunkify\Uploads\Upload;
+use Chunkify\Uploads\UploadCompleteResponse;
 use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
@@ -100,6 +101,6 @@ final class UploadsTest extends TestCase
         $result = $this->client->uploads->complete('token');
 
         // @phpstan-ignore-next-line method.alreadyNarrowedType
-        $this->assertNull($result);
+        $this->assertInstanceOf(UploadCompleteResponse::class, $result);
     }
 }
