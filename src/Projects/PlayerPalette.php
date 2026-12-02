@@ -25,13 +25,14 @@ final class PlayerPalette implements BaseModel
     public string $accent;
 
     /**
-     * Primary specifies the colour of text and control icons.
+     * Primary specifies the colour of control icons and text.
      */
     #[Required]
     public string $primary;
 
     /**
-     * Secondary specifies the colour of player buttons.
+     * Secondary specifies the background colour of player buttons.
+     * #00000000 makes the buttons transparent.
      */
     #[Required]
     public string $secondary;
@@ -86,7 +87,7 @@ final class PlayerPalette implements BaseModel
     }
 
     /**
-     * Primary specifies the colour of text and control icons.
+     * Primary specifies the colour of control icons and text.
      */
     public function withPrimary(string $primary): self
     {
@@ -97,7 +98,8 @@ final class PlayerPalette implements BaseModel
     }
 
     /**
-     * Secondary specifies the colour of player buttons.
+     * Secondary specifies the background colour of player buttons.
+     * #00000000 makes the buttons transparent.
      */
     public function withSecondary(string $secondary): self
     {
