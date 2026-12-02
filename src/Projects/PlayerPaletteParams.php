@@ -19,19 +19,20 @@ final class PlayerPaletteParams implements BaseModel
     use SdkModel;
 
     /**
-     * Accent specifies the colour of progress and active controls, as #rrggbb.
+     * Accent specifies the colour of progress and active controls, as #rrggbb or #rrggbbaa.
      */
     #[Required]
     public string $accent;
 
     /**
-     * Primary specifies the colour of text and control icons, as #rrggbb.
+     * Primary specifies the colour of control icons and text, as #rrggbb or #rrggbbaa.
      */
     #[Required]
     public string $primary;
 
     /**
-     * Secondary specifies the colour of player buttons, as #rrggbb.
+     * Secondary specifies the background colour of player buttons, as #rrggbb or #rrggbbaa.
+     * Use #00000000 for transparent buttons.
      */
     #[Required]
     public string $secondary;
@@ -75,7 +76,7 @@ final class PlayerPaletteParams implements BaseModel
     }
 
     /**
-     * Accent specifies the colour of progress and active controls, as #rrggbb.
+     * Accent specifies the colour of progress and active controls, as #rrggbb or #rrggbbaa.
      */
     public function withAccent(string $accent): self
     {
@@ -86,7 +87,7 @@ final class PlayerPaletteParams implements BaseModel
     }
 
     /**
-     * Primary specifies the colour of text and control icons, as #rrggbb.
+     * Primary specifies the colour of control icons and text, as #rrggbb or #rrggbbaa.
      */
     public function withPrimary(string $primary): self
     {
@@ -97,7 +98,8 @@ final class PlayerPaletteParams implements BaseModel
     }
 
     /**
-     * Secondary specifies the colour of player buttons, as #rrggbb.
+     * Secondary specifies the background colour of player buttons, as #rrggbb or #rrggbbaa.
+     * Use #00000000 for transparent buttons.
      */
     public function withSecondary(string $secondary): self
     {
