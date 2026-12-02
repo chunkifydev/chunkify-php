@@ -43,7 +43,7 @@ final class ConnectionUpdateParams implements BaseModel
     public ?array $allowedOrigins;
 
     /**
-     * DefaultForDashboard selects this ready connection for Chunkify dashboard players, public previews, the playground and newly generated snippets. Requires a public ingest key. Setting true replaces the previous default atomically. Setting false disables dashboard tracking if no default remains; another connection is not selected automatically. Existing external players keep their own configuration.
+     * DefaultForDashboard selects this ready connection for Chunkify dashboard players, public previews, the Player page and newly generated snippets. Requires a public ingest key. Setting true replaces the previous default atomically. Setting false disables dashboard tracking if no default remains; another connection is not selected automatically. Existing external players keep their own configuration.
      */
     #[Optional('default_for_dashboard')]
     public ?bool $defaultForDashboard;
@@ -143,7 +143,7 @@ final class ConnectionUpdateParams implements BaseModel
     }
 
     /**
-     * DefaultForDashboard selects this ready connection for Chunkify dashboard players, public previews, the playground and newly generated snippets. Requires a public ingest key. Setting true replaces the previous default atomically. Setting false disables dashboard tracking if no default remains; another connection is not selected automatically. Existing external players keep their own configuration.
+     * DefaultForDashboard selects this ready connection for Chunkify dashboard players, public previews, the Player page and newly generated snippets. Requires a public ingest key. Setting true replaces the previous default atomically. Setting false disables dashboard tracking if no default remains; another connection is not selected automatically. Existing external players keep their own configuration.
      */
     public function withDefaultForDashboard(bool $defaultForDashboard): self
     {

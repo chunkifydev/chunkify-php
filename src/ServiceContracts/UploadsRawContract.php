@@ -10,6 +10,7 @@ use Chunkify\PaginatedResults;
 use Chunkify\RequestOptions;
 use Chunkify\Uploads\Upload;
 use Chunkify\Uploads\UploadCompleteParams;
+use Chunkify\Uploads\UploadCompleteResponse;
 use Chunkify\Uploads\UploadCreateParams;
 use Chunkify\Uploads\UploadListParams;
 
@@ -85,7 +86,7 @@ interface UploadsRawContract
      * @param array<string,mixed>|UploadCompleteParams $params
      * @param RequestOpts|null $requestOptions
      *
-     * @return BaseResponse<mixed>
+     * @return BaseResponse<UploadCompleteResponse>
      *
      * @throws APIException
      */
