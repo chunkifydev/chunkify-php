@@ -9,6 +9,7 @@ use Chunkify\Core\Omit;
 use Chunkify\PaginatedResults;
 use Chunkify\RequestOptions;
 use Chunkify\Uploads\Upload;
+use Chunkify\Uploads\UploadCompleteResponse;
 use Chunkify\Uploads\UploadCreateParams\UploadMode;
 use Chunkify\Uploads\UploadCreateStorageParams;
 use Chunkify\Uploads\UploadListParams\Created;
@@ -117,5 +118,5 @@ interface UploadsContract
         string $token,
         ?array $parts = null,
         RequestOptions|array|null $requestOptions = null,
-    ): mixed;
+    ): UploadCompleteResponse;
 }
