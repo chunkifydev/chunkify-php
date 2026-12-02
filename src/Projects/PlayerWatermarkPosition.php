@@ -2,12 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Chunkify\Projects\PlayerAppearanceParams\Watermark;
+namespace Chunkify\Projects;
 
-/**
- * Position specifies the corner that holds the watermark. Defaults to top-right.
- */
-enum Position: string
+enum PlayerWatermarkPosition: string
 {
     case TOP_LEFT = 'top-left';
 

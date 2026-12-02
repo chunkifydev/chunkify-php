@@ -2,29 +2,26 @@
 
 declare(strict_types=1);
 
-namespace Chunkify\Projects\PlayerAppearanceParams;
+namespace Chunkify\Projects;
 
 use Chunkify\Core\Attributes\Optional;
 use Chunkify\Core\Attributes\Required;
 use Chunkify\Core\Concerns\SdkModel;
 use Chunkify\Core\Contracts\BaseModel;
-use Chunkify\Projects\PlayerAppearanceParams\Watermark\Position;
 
 /**
- * Watermark specifies a logo shown over the video. Omit for no watermark.
- *
- * @phpstan-type WatermarkShape = array{
+ * @phpstan-type PlayerWatermarkParamsShape = array{
  *   imageURL: string,
  *   autohide?: bool|null,
  *   offset?: float|null,
  *   opacity?: float|null,
- *   position?: null|Position|value-of<Position>,
+ *   position?: null|PlayerWatermarkPosition|value-of<PlayerWatermarkPosition>,
  *   size?: float|null,
  * }
  */
-final class Watermark implements BaseModel
+final class PlayerWatermarkParams implements BaseModel
 {
-    /** @use SdkModel<WatermarkShape> */
+    /** @use SdkModel<PlayerWatermarkParamsShape> */
     use SdkModel;
 
     /**
@@ -57,9 +54,9 @@ final class Watermark implements BaseModel
     /**
      * Position specifies the corner that holds the watermark. Defaults to top-right.
      *
-     * @var value-of<Position>|null $position
+     * @var value-of<PlayerWatermarkPosition>|null $position
      */
-    #[Optional(enum: Position::class)]
+    #[Optional(enum: PlayerWatermarkPosition::class)]
     public ?string $position;
 
     /**
@@ -71,17 +68,17 @@ final class Watermark implements BaseModel
     public ?float $size;
 
     /**
-     * `new Watermark()` is missing required properties by the API.
+     * `new PlayerWatermarkParams()` is missing required properties by the API.
      *
      * To enforce required parameters use
      * ```
-     * Watermark::with(imageURL: ...)
+     * PlayerWatermarkParams::with(imageURL: ...)
      * ```
      *
      * Otherwise ensure the following setters are called
      *
      * ```
-     * (new Watermark)->withImageURL(...)
+     * (new PlayerWatermarkParams)->withImageURL(...)
      * ```
      */
     public function __construct()
@@ -94,14 +91,14 @@ final class Watermark implements BaseModel
      *
      * You must use named parameters to construct any parameters with a default value.
      *
-     * @param Position|value-of<Position>|null $position
+     * @param PlayerWatermarkPosition|value-of<PlayerWatermarkPosition>|null $position
      */
     public static function with(
         string $imageURL,
         ?bool $autohide = null,
         ?float $offset = null,
         ?float $opacity = null,
-        Position|string|null $position = null,
+        PlayerWatermarkPosition|string|null $position = null,
         ?float $size = null,
     ): self {
         $self = new self;
@@ -167,9 +164,9 @@ final class Watermark implements BaseModel
     /**
      * Position specifies the corner that holds the watermark. Defaults to top-right.
      *
-     * @param Position|value-of<Position> $position
+     * @param PlayerWatermarkPosition|value-of<PlayerWatermarkPosition> $position
      */
-    public function withPosition(Position|string $position): self
+    public function withPosition(PlayerWatermarkPosition|string $position): self
     {
         $self = clone $this;
         $self['position'] = $position;

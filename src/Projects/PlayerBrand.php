@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Chunkify\Projects\PlayerAppearance;
+namespace Chunkify\Projects;
 
 use Chunkify\Core\Attributes\Optional;
 use Chunkify\Core\Attributes\Required;
@@ -10,15 +10,13 @@ use Chunkify\Core\Concerns\SdkModel;
 use Chunkify\Core\Contracts\BaseModel;
 
 /**
- * Brand specifies the logo shown in the control bar. Omitted when the Project has none.
- *
- * @phpstan-type BrandShape = array{
+ * @phpstan-type PlayerBrandShape = array{
  *   imageURL: string, label?: string|null, linkURL?: string|null
  * }
  */
-final class Brand implements BaseModel
+final class PlayerBrand implements BaseModel
 {
-    /** @use SdkModel<BrandShape> */
+    /** @use SdkModel<PlayerBrandShape> */
     use SdkModel;
 
     /**
@@ -40,17 +38,17 @@ final class Brand implements BaseModel
     public ?string $linkURL;
 
     /**
-     * `new Brand()` is missing required properties by the API.
+     * `new PlayerBrand()` is missing required properties by the API.
      *
      * To enforce required parameters use
      * ```
-     * Brand::with(imageURL: ...)
+     * PlayerBrand::with(imageURL: ...)
      * ```
      *
      * Otherwise ensure the following setters are called
      *
      * ```
-     * (new Brand)->withImageURL(...)
+     * (new PlayerBrand)->withImageURL(...)
      * ```
      */
     public function __construct()

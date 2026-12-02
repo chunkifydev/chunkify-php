@@ -8,21 +8,19 @@ use Chunkify\Core\Attributes\Optional;
 use Chunkify\Core\Attributes\Required;
 use Chunkify\Core\Concerns\SdkModel;
 use Chunkify\Core\Contracts\BaseModel;
-use Chunkify\Projects\PlayerAppearance\Brand;
-use Chunkify\Projects\PlayerAppearance\Watermark;
 
 /**
  * @phpstan-import-type PlayerPaletteShape from \Chunkify\Projects\PlayerPalette
- * @phpstan-import-type BrandShape from \Chunkify\Projects\PlayerAppearance\Brand
- * @phpstan-import-type WatermarkShape from \Chunkify\Projects\PlayerAppearance\Watermark
+ * @phpstan-import-type PlayerBrandShape from \Chunkify\Projects\PlayerBrand
+ * @phpstan-import-type PlayerWatermarkShape from \Chunkify\Projects\PlayerWatermark
  *
  * @phpstan-type PlayerAppearanceShape = array{
  *   dark: PlayerPalette|PlayerPaletteShape,
  *   hiddenControls: list<PlayerControl|value-of<PlayerControl>>,
  *   light: PlayerPalette|PlayerPaletteShape,
  *   mode: PlayerThemeMode|value-of<PlayerThemeMode>,
- *   brand?: null|Brand|BrandShape,
- *   watermark?: null|Watermark|WatermarkShape,
+ *   brand?: null|PlayerBrand|PlayerBrandShape,
+ *   watermark?: null|PlayerWatermark|PlayerWatermarkShape,
  * }
  */
 final class PlayerAppearance implements BaseModel
@@ -63,13 +61,13 @@ final class PlayerAppearance implements BaseModel
      * Brand specifies the logo shown in the control bar. Omitted when the Project has none.
      */
     #[Optional]
-    public ?Brand $brand;
+    public ?PlayerBrand $brand;
 
     /**
      * Watermark specifies the logo shown over the video. Omitted when the Project has none.
      */
     #[Optional]
-    public ?Watermark $watermark;
+    public ?PlayerWatermark $watermark;
 
     /**
      * `new PlayerAppearance()` is missing required properties by the API.
@@ -103,16 +101,16 @@ final class PlayerAppearance implements BaseModel
      * @param list<PlayerControl|value-of<PlayerControl>> $hiddenControls
      * @param PlayerPalette|PlayerPaletteShape $light
      * @param PlayerThemeMode|value-of<PlayerThemeMode> $mode
-     * @param Brand|BrandShape|null $brand
-     * @param Watermark|WatermarkShape|null $watermark
+     * @param PlayerBrand|PlayerBrandShape|null $brand
+     * @param PlayerWatermark|PlayerWatermarkShape|null $watermark
      */
     public static function with(
         PlayerPalette|array $dark,
         array $hiddenControls,
         PlayerPalette|array $light,
         PlayerThemeMode|string $mode,
-        Brand|array|null $brand = null,
-        Watermark|array|null $watermark = null,
+        PlayerBrand|array|null $brand = null,
+        PlayerWatermark|array|null $watermark = null,
     ): self {
         $self = new self;
 
@@ -183,9 +181,9 @@ final class PlayerAppearance implements BaseModel
     /**
      * Brand specifies the logo shown in the control bar. Omitted when the Project has none.
      *
-     * @param Brand|BrandShape $brand
+     * @param PlayerBrand|PlayerBrandShape $brand
      */
-    public function withBrand(Brand|array $brand): self
+    public function withBrand(PlayerBrand|array $brand): self
     {
         $self = clone $this;
         $self['brand'] = $brand;
@@ -196,9 +194,9 @@ final class PlayerAppearance implements BaseModel
     /**
      * Watermark specifies the logo shown over the video. Omitted when the Project has none.
      *
-     * @param Watermark|WatermarkShape $watermark
+     * @param PlayerWatermark|PlayerWatermarkShape $watermark
      */
-    public function withWatermark(Watermark|array $watermark): self
+    public function withWatermark(PlayerWatermark|array $watermark): self
     {
         $self = clone $this;
         $self['watermark'] = $watermark;

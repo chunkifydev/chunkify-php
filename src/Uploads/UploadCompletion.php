@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Chunkify\Uploads\UploadCompleteResponse;
+namespace Chunkify\Uploads;
 
 use Chunkify\Core\Attributes\Optional;
 use Chunkify\Core\Attributes\Required;
@@ -10,15 +10,15 @@ use Chunkify\Core\Concerns\SdkModel;
 use Chunkify\Core\Contracts\BaseModel;
 
 /**
- * Data contains the completed Upload.
+ * UploadCompletion identifies a completed Upload and the media it created. Read the Upload with its id for the remaining fields.
  *
- * @phpstan-type DataShape = array{
+ * @phpstan-type UploadCompletionShape = array{
  *   id: string, sourceID: string, status: 'completed', assetID?: string|null
  * }
  */
-final class Data implements BaseModel
+final class UploadCompletion implements BaseModel
 {
-    /** @use SdkModel<DataShape> */
+    /** @use SdkModel<UploadCompletionShape> */
     use SdkModel;
 
     /**
@@ -49,17 +49,17 @@ final class Data implements BaseModel
     public ?string $assetID;
 
     /**
-     * `new Data()` is missing required properties by the API.
+     * `new UploadCompletion()` is missing required properties by the API.
      *
      * To enforce required parameters use
      * ```
-     * Data::with(id: ..., sourceID: ...)
+     * UploadCompletion::with(id: ..., sourceID: ...)
      * ```
      *
      * Otherwise ensure the following setters are called
      *
      * ```
-     * (new Data)->withID(...)->withSourceID(...)
+     * (new UploadCompletion)->withID(...)->withSourceID(...)
      * ```
      */
     public function __construct()

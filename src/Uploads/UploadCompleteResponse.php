@@ -7,13 +7,12 @@ namespace Chunkify\Uploads;
 use Chunkify\Core\Attributes\Required;
 use Chunkify\Core\Concerns\SdkModel;
 use Chunkify\Core\Contracts\BaseModel;
-use Chunkify\Uploads\UploadCompleteResponse\Data;
 
 /**
- * @phpstan-import-type DataShape from \Chunkify\Uploads\UploadCompleteResponse\Data
+ * @phpstan-import-type UploadCompletionShape from \Chunkify\Uploads\UploadCompletion
  *
  * @phpstan-type UploadCompleteResponseShape = array{
- *   data: Data|DataShape, status: 'success'
+ *   data: UploadCompletion|UploadCompletionShape, status: 'success'
  * }
  */
 final class UploadCompleteResponse implements BaseModel
@@ -33,7 +32,7 @@ final class UploadCompleteResponse implements BaseModel
      * Data contains the completed Upload.
      */
     #[Required]
-    public Data $data;
+    public UploadCompletion $data;
 
     /**
      * `new UploadCompleteResponse()` is missing required properties by the API.
@@ -59,9 +58,9 @@ final class UploadCompleteResponse implements BaseModel
      *
      * You must use named parameters to construct any parameters with a default value.
      *
-     * @param Data|DataShape $data
+     * @param UploadCompletion|UploadCompletionShape $data
      */
-    public static function with(Data|array $data): self
+    public static function with(UploadCompletion|array $data): self
     {
         $self = new self;
 
@@ -73,9 +72,9 @@ final class UploadCompleteResponse implements BaseModel
     /**
      * Data contains the completed Upload.
      *
-     * @param Data|DataShape $data
+     * @param UploadCompletion|UploadCompletionShape $data
      */
-    public function withData(Data|array $data): self
+    public function withData(UploadCompletion|array $data): self
     {
         $self = clone $this;
         $self['data'] = $data;

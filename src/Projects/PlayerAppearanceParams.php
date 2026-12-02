@@ -7,21 +7,19 @@ namespace Chunkify\Projects;
 use Chunkify\Core\Attributes\Optional;
 use Chunkify\Core\Concerns\SdkModel;
 use Chunkify\Core\Contracts\BaseModel;
-use Chunkify\Projects\PlayerAppearanceParams\Brand;
-use Chunkify\Projects\PlayerAppearanceParams\Watermark;
 
 /**
- * @phpstan-import-type BrandShape from \Chunkify\Projects\PlayerAppearanceParams\Brand
+ * @phpstan-import-type PlayerBrandParamsShape from \Chunkify\Projects\PlayerBrandParams
  * @phpstan-import-type PlayerPaletteParamsShape from \Chunkify\Projects\PlayerPaletteParams
- * @phpstan-import-type WatermarkShape from \Chunkify\Projects\PlayerAppearanceParams\Watermark
+ * @phpstan-import-type PlayerWatermarkParamsShape from \Chunkify\Projects\PlayerWatermarkParams
  *
  * @phpstan-type PlayerAppearanceParamsShape = array{
- *   brand?: null|Brand|BrandShape,
+ *   brand?: null|PlayerBrandParams|PlayerBrandParamsShape,
  *   dark?: null|PlayerPaletteParams|PlayerPaletteParamsShape,
  *   hiddenControls?: list<PlayerControl|value-of<PlayerControl>>|null,
  *   light?: null|PlayerPaletteParams|PlayerPaletteParamsShape,
  *   mode?: null|PlayerThemeMode|value-of<PlayerThemeMode>,
- *   watermark?: null|Watermark|WatermarkShape,
+ *   watermark?: null|PlayerWatermarkParams|PlayerWatermarkParamsShape,
  * }
  */
 final class PlayerAppearanceParams implements BaseModel
@@ -33,7 +31,7 @@ final class PlayerAppearanceParams implements BaseModel
      * Brand specifies a logo shown in the control bar. Omit for no logo.
      */
     #[Optional]
-    public ?Brand $brand;
+    public ?PlayerBrandParams $brand;
 
     /**
      * Dark specifies the player colours in dark mode. Omit to use the default dark colours.
@@ -69,7 +67,7 @@ final class PlayerAppearanceParams implements BaseModel
      * Watermark specifies a logo shown over the video. Omit for no watermark.
      */
     #[Optional]
-    public ?Watermark $watermark;
+    public ?PlayerWatermarkParams $watermark;
 
     public function __construct()
     {
@@ -81,20 +79,20 @@ final class PlayerAppearanceParams implements BaseModel
      *
      * You must use named parameters to construct any parameters with a default value.
      *
-     * @param Brand|BrandShape|null $brand
+     * @param PlayerBrandParams|PlayerBrandParamsShape|null $brand
      * @param PlayerPaletteParams|PlayerPaletteParamsShape|null $dark
      * @param list<PlayerControl|value-of<PlayerControl>>|null $hiddenControls
      * @param PlayerPaletteParams|PlayerPaletteParamsShape|null $light
      * @param PlayerThemeMode|value-of<PlayerThemeMode>|null $mode
-     * @param Watermark|WatermarkShape|null $watermark
+     * @param PlayerWatermarkParams|PlayerWatermarkParamsShape|null $watermark
      */
     public static function with(
-        Brand|array|null $brand = null,
+        PlayerBrandParams|array|null $brand = null,
         PlayerPaletteParams|array|null $dark = null,
         ?array $hiddenControls = null,
         PlayerPaletteParams|array|null $light = null,
         PlayerThemeMode|string|null $mode = null,
-        Watermark|array|null $watermark = null,
+        PlayerWatermarkParams|array|null $watermark = null,
     ): self {
         $self = new self;
 
@@ -111,9 +109,9 @@ final class PlayerAppearanceParams implements BaseModel
     /**
      * Brand specifies a logo shown in the control bar. Omit for no logo.
      *
-     * @param Brand|BrandShape $brand
+     * @param PlayerBrandParams|PlayerBrandParamsShape $brand
      */
-    public function withBrand(Brand|array $brand): self
+    public function withBrand(PlayerBrandParams|array $brand): self
     {
         $self = clone $this;
         $self['brand'] = $brand;
@@ -178,9 +176,9 @@ final class PlayerAppearanceParams implements BaseModel
     /**
      * Watermark specifies a logo shown over the video. Omit for no watermark.
      *
-     * @param Watermark|WatermarkShape $watermark
+     * @param PlayerWatermarkParams|PlayerWatermarkParamsShape $watermark
      */
-    public function withWatermark(Watermark|array $watermark): self
+    public function withWatermark(PlayerWatermarkParams|array $watermark): self
     {
         $self = clone $this;
         $self['watermark'] = $watermark;
