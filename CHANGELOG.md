@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.3](https://github.com/chunkifydev/chunkify-php/compare/v1.0.2...v1.0.3) (2026-12-02)
+
+
+### Chores
+
+* sync OpenAPI schema from Chunkify v4.3.0 ([8cde1c2](https://github.com/chunkifydev/chunkify-php/commit/8cde1c2e951657a6f601c8eda9e7551d46f116e7))
+
 ## [1.0.2](https://github.com/chunkifydev/chunkify-php/compare/v1.0.1...v1.0.2) (2026-11-27)
 
 
