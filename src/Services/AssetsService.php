@@ -166,6 +166,7 @@ final class AssetsService implements AssetsContract
      * @param string $sourceID Filter Assets linked to this Source. Omit to include Assets from all Sources in the Project.
      * @param AssetStatus|value-of<AssetStatus> $status filter by Asset status
      * @param string $storageID filter by output Storage ID
+     * @param string $uploadLinkID filter Assets created through this upload link
      * @param RequestOpts|null $requestOptions
      *
      * @return PaginatedResults<Asset>
@@ -181,6 +182,7 @@ final class AssetsService implements AssetsContract
         ?string $sourceID = null,
         AssetStatus|string|null $status = null,
         ?string $storageID = null,
+        ?string $uploadLinkID = null,
         RequestOptions|array|null $requestOptions = null,
     ): PaginatedResults {
         $params = Util::removeNulls(
@@ -193,6 +195,7 @@ final class AssetsService implements AssetsContract
                 'sourceID' => $sourceID,
                 'status' => $status,
                 'storageID' => $storageID,
+                'uploadLinkID' => $uploadLinkID,
             ],
         );
 

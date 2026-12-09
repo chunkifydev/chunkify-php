@@ -115,6 +115,7 @@ final class UploadsService implements UploadsContract
      * @param string $sourceID Filter by source ID
      * @param Status|value-of<Status> $status Filter by status (pending, completed, error)
      * @param string $storageID filter by input Storage ID
+     * @param string $uploadLinkID filter Uploads started through this upload link
      * @param RequestOpts|null $requestOptions
      *
      * @return PaginatedResults<Upload>
@@ -130,6 +131,7 @@ final class UploadsService implements UploadsContract
         ?string $sourceID = null,
         Status|string|null $status = null,
         ?string $storageID = null,
+        ?string $uploadLinkID = null,
         RequestOptions|array|null $requestOptions = null,
     ): PaginatedResults {
         $params = Util::removeNulls(
@@ -142,6 +144,7 @@ final class UploadsService implements UploadsContract
                 'sourceID' => $sourceID,
                 'status' => $status,
                 'storageID' => $storageID,
+                'uploadLinkID' => $uploadLinkID,
             ],
         );
 

@@ -118,6 +118,7 @@ final class UploadsRawService implements UploadsRawContract
      *   sourceID?: string,
      *   status?: Status|value-of<Status>,
      *   storageID?: string,
+     *   uploadLinkID?: string,
      * }|UploadListParams $params
      * @param RequestOpts|null $requestOptions
      *
@@ -140,7 +141,11 @@ final class UploadsRawService implements UploadsRawContract
             path: 'uploads',
             query: Util::array_transform_keys(
                 $parsed,
-                ['sourceID' => 'source_id', 'storageID' => 'storage_id']
+                [
+                    'sourceID' => 'source_id',
+                    'storageID' => 'storage_id',
+                    'uploadLinkID' => 'upload_link_id',
+                ],
             ),
             options: $options,
             convert: Upload::class,
