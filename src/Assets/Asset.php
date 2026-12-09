@@ -48,6 +48,7 @@ use Chunkify\CreatedVia;
  *   size?: int|null,
  *   sourceID?: string|null,
  *   timelinePreviews?: null|AssetTimelinePreviews|AssetTimelinePreviewsShape,
+ *   uploadLinkID?: string|null,
  * }
  */
 final class Asset implements BaseModel
@@ -174,7 +175,7 @@ final class Asset implements BaseModel
     public ?string $createdByUserID;
 
     /**
-     * CreatedVia specifies how the resource was created: api for API requests, dashboard for the Chunkify dashboard, mcp for MCP clients, and workflow for Workflow actions.
+     * CreatedVia specifies how the resource was created: api for API requests, dashboard for the Chunkify dashboard, mcp for MCP clients, workflow for Workflow actions, and upload_link for public uploads through an upload link.
      * Omitted when the creator is unknown.
      *
      * @var value-of<CreatedVia>|null $createdVia
@@ -238,6 +239,14 @@ final class Asset implements BaseModel
      */
     #[Optional('timeline_previews')]
     public ?AssetTimelinePreviews $timelinePreviews;
+
+    /**
+     * UploadLinkId specifies the upload link the video was uploaded through, such as from a video field in a website form.
+     * Compare it with your link's ID to check that a submitted Asset ID came from your form.
+     * Omitted for Assets created any other way, and after the link is deleted.
+     */
+    #[Optional('upload_link_id')]
+    public ?string $uploadLinkID;
 
     /**
      * `new Asset()` is missing required properties by the API.
@@ -334,6 +343,7 @@ final class Asset implements BaseModel
         ?int $size = null,
         ?string $sourceID = null,
         AssetTimelinePreviews|array|null $timelinePreviews = null,
+        ?string $uploadLinkID = null,
     ): self {
         $self = new self;
 
@@ -367,6 +377,7 @@ final class Asset implements BaseModel
         null !== $size && $self['size'] = $size;
         null !== $sourceID && $self['sourceID'] = $sourceID;
         null !== $timelinePreviews && $self['timelinePreviews'] = $timelinePreviews;
+        null !== $uploadLinkID && $self['uploadLinkID'] = $uploadLinkID;
 
         return $self;
     }
@@ -584,7 +595,7 @@ final class Asset implements BaseModel
     }
 
     /**
-     * CreatedVia specifies how the resource was created: api for API requests, dashboard for the Chunkify dashboard, mcp for MCP clients, and workflow for Workflow actions.
+     * CreatedVia specifies how the resource was created: api for API requests, dashboard for the Chunkify dashboard, mcp for MCP clients, workflow for Workflow actions, and upload_link for public uploads through an upload link.
      * Omitted when the creator is unknown.
      *
      * @param CreatedVia|value-of<CreatedVia> $createdVia
@@ -709,6 +720,19 @@ final class Asset implements BaseModel
     ): self {
         $self = clone $this;
         $self['timelinePreviews'] = $timelinePreviews;
+
+        return $self;
+    }
+
+    /**
+     * UploadLinkId specifies the upload link the video was uploaded through, such as from a video field in a website form.
+     * Compare it with your link's ID to check that a submitted Asset ID came from your form.
+     * Omitted for Assets created any other way, and after the link is deleted.
+     */
+    public function withUploadLinkID(string $uploadLinkID): self
+    {
+        $self = clone $this;
+        $self['uploadLinkID'] = $uploadLinkID;
 
         return $self;
     }
