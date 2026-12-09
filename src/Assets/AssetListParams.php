@@ -26,6 +26,7 @@ use Chunkify\Core\Contracts\BaseModel;
  *   sourceID?: string|null,
  *   status?: null|AssetStatus|value-of<AssetStatus>,
  *   storageID?: string|null,
+ *   uploadLinkID?: string|null,
  * }
  */
 final class AssetListParams implements BaseModel
@@ -83,6 +84,12 @@ final class AssetListParams implements BaseModel
     #[Optional]
     public ?string $storageID;
 
+    /**
+     * Filter Assets created through this upload link.
+     */
+    #[Optional]
+    public ?string $uploadLinkID;
+
     public function __construct()
     {
         $this->initialize();
@@ -106,6 +113,7 @@ final class AssetListParams implements BaseModel
         ?string $sourceID = null,
         AssetStatus|string|null $status = null,
         ?string $storageID = null,
+        ?string $uploadLinkID = null,
     ): self {
         $self = new self;
 
@@ -117,6 +125,7 @@ final class AssetListParams implements BaseModel
         null !== $sourceID && $self['sourceID'] = $sourceID;
         null !== $status && $self['status'] = $status;
         null !== $storageID && $self['storageID'] = $storageID;
+        null !== $uploadLinkID && $self['uploadLinkID'] = $uploadLinkID;
 
         return $self;
     }
@@ -209,6 +218,17 @@ final class AssetListParams implements BaseModel
     {
         $self = clone $this;
         $self['storageID'] = $storageID;
+
+        return $self;
+    }
+
+    /**
+     * Filter Assets created through this upload link.
+     */
+    public function withUploadLinkID(string $uploadLinkID): self
+    {
+        $self = clone $this;
+        $self['uploadLinkID'] = $uploadLinkID;
 
         return $self;
     }

@@ -27,6 +27,7 @@ use Chunkify\Uploads\UploadListParams\Status;
  *   sourceID?: string|null,
  *   status?: null|Status|value-of<Status>,
  *   storageID?: string|null,
+ *   uploadLinkID?: string|null,
  * }
  */
 final class UploadListParams implements BaseModel
@@ -84,6 +85,12 @@ final class UploadListParams implements BaseModel
     #[Optional]
     public ?string $storageID;
 
+    /**
+     * Filter Uploads started through this upload link.
+     */
+    #[Optional]
+    public ?string $uploadLinkID;
+
     public function __construct()
     {
         $this->initialize();
@@ -107,6 +114,7 @@ final class UploadListParams implements BaseModel
         ?string $sourceID = null,
         Status|string|null $status = null,
         ?string $storageID = null,
+        ?string $uploadLinkID = null,
     ): self {
         $self = new self;
 
@@ -118,6 +126,7 @@ final class UploadListParams implements BaseModel
         null !== $sourceID && $self['sourceID'] = $sourceID;
         null !== $status && $self['status'] = $status;
         null !== $storageID && $self['storageID'] = $storageID;
+        null !== $uploadLinkID && $self['uploadLinkID'] = $uploadLinkID;
 
         return $self;
     }
@@ -210,6 +219,17 @@ final class UploadListParams implements BaseModel
     {
         $self = clone $this;
         $self['storageID'] = $storageID;
+
+        return $self;
+    }
+
+    /**
+     * Filter Uploads started through this upload link.
+     */
+    public function withUploadLinkID(string $uploadLinkID): self
+    {
+        $self = clone $this;
+        $self['uploadLinkID'] = $uploadLinkID;
 
         return $self;
     }

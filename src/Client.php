@@ -19,6 +19,7 @@ use Chunkify\Services\StoragesService;
 use Chunkify\Services\ThumbnailsService;
 use Chunkify\Services\TokensService;
 use Chunkify\Services\TranscodingsService;
+use Chunkify\Services\UploadLinksService;
 use Chunkify\Services\UploadsService;
 use Chunkify\Services\WebhooksService;
 use Chunkify\Services\WorkflowsService;
@@ -97,6 +98,11 @@ class Client extends BaseClient
      * @api
      */
     public TranscodingsService $transcodings;
+
+    /**
+     * @api
+     */
+    public UploadLinksService $uploadLinks;
 
     /**
      * @api
@@ -200,6 +206,7 @@ class Client extends BaseClient
         $this->thumbnails = new ThumbnailsService($this);
         $this->tokens = new TokensService($this);
         $this->transcodings = new TranscodingsService($this);
+        $this->uploadLinks = new UploadLinksService($this);
         $this->uploads = new UploadsService($this);
         $this->webhooks = new WebhooksService($this);
         $this->workflows = new WorkflowsService($this);
