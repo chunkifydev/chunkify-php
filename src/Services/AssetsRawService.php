@@ -155,6 +155,7 @@ final class AssetsRawService implements AssetsRawContract
      *   sourceID?: string,
      *   status?: AssetStatus|value-of<AssetStatus>,
      *   storageID?: string,
+     *   uploadLinkID?: string,
      * }|AssetListParams $params
      * @param RequestOpts|null $requestOptions
      *
@@ -177,7 +178,11 @@ final class AssetsRawService implements AssetsRawContract
             path: 'assets',
             query: Util::array_transform_keys(
                 $parsed,
-                ['sourceID' => 'source_id', 'storageID' => 'storage_id']
+                [
+                    'sourceID' => 'source_id',
+                    'storageID' => 'storage_id',
+                    'uploadLinkID' => 'upload_link_id',
+                ],
             ),
             options: $options,
             convert: Asset::class,
