@@ -6,6 +6,7 @@ namespace Chunkify\Transcodings\TranscodingMP4Av1;
 
 /**
  * Channels specifies the output channel count. Defaults to stereo. Six channels means 5.1; eight means 7.1.
+ * Ignored when the source has no audio.
  */
 enum Channels: int
 {
