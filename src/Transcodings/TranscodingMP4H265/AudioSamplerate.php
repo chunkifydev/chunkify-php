@@ -6,6 +6,7 @@ namespace Chunkify\Transcodings\TranscodingMP4H265;
 
 /**
  * AudioSamplerate specifies the output sample rate in Hz. Defaults to 48000. WebM Opus audio uses 48000.
+ * Ignored when the source has no audio.
  */
 enum AudioSamplerate: int
 {

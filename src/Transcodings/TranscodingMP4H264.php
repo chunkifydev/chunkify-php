@@ -58,12 +58,14 @@ final class TranscodingMP4H264 implements BaseModel
 
     /**
      * AudioBitrate specifies the output audio bitrate in bits per second. Defaults to 128000.
+     * Ignored when the source has no audio.
      */
     #[Optional('audio_bitrate')]
     public ?int $audioBitrate;
 
     /**
      * AudioSamplerate specifies the output sample rate in Hz. Defaults to 48000. WebM Opus audio uses 48000.
+     * Ignored when the source has no audio.
      *
      * @var value-of<AudioSamplerate>|null $audioSamplerate
      */
@@ -78,6 +80,7 @@ final class TranscodingMP4H264 implements BaseModel
 
     /**
      * Channels specifies the output channel count. Defaults to stereo. Six channels means 5.1; eight means 7.1.
+     * Ignored when the source has no audio.
      *
      * @var value-of<Channels>|null $channels
      */
@@ -93,7 +96,8 @@ final class TranscodingMP4H264 implements BaseModel
     public ?int $crf;
 
     /**
-     * DisableAudio omits the audio stream. Defaults to false. A source without audio produces video only.
+     * DisableAudio omits the audio stream. Defaults to false. Audio settings cannot be combined with it.
+     * A source without audio produces video only and ignores audio settings.
      */
     #[Optional('disable_audio')]
     public ?bool $disableAudio;
@@ -302,6 +306,7 @@ final class TranscodingMP4H264 implements BaseModel
 
     /**
      * AudioBitrate specifies the output audio bitrate in bits per second. Defaults to 128000.
+     * Ignored when the source has no audio.
      */
     public function withAudioBitrate(int $audioBitrate): self
     {
@@ -313,6 +318,7 @@ final class TranscodingMP4H264 implements BaseModel
 
     /**
      * AudioSamplerate specifies the output sample rate in Hz. Defaults to 48000. WebM Opus audio uses 48000.
+     * Ignored when the source has no audio.
      *
      * @param AudioSamplerate|value-of<AudioSamplerate> $audioSamplerate
      */
@@ -338,6 +344,7 @@ final class TranscodingMP4H264 implements BaseModel
 
     /**
      * Channels specifies the output channel count. Defaults to stereo. Six channels means 5.1; eight means 7.1.
+     * Ignored when the source has no audio.
      *
      * @param Channels|value-of<Channels> $channels
      */
@@ -363,7 +370,8 @@ final class TranscodingMP4H264 implements BaseModel
     }
 
     /**
-     * DisableAudio omits the audio stream. Defaults to false. A source without audio produces video only.
+     * DisableAudio omits the audio stream. Defaults to false. Audio settings cannot be combined with it.
+     * A source without audio produces video only and ignores audio settings.
      */
     public function withDisableAudio(bool $disableAudio): self
     {
