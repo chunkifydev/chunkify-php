@@ -66,6 +66,7 @@ final class ProjectsRawService implements ProjectsRawContract
      * @api
      *
      * Retrieve a Project in your team by its ID, including its name, slug, default Storage, Asset defaults, and default Workflow.
+     * A Project token can read only its own Project.
      *
      * @param string $projectID Project Id
      * @param RequestOpts|null $requestOptions
@@ -85,7 +86,6 @@ final class ProjectsRawService implements ProjectsRawContract
             unwrap: 'data',
             options: $requestOptions,
             convert: Project::class,
-            security: ['teamAccessToken' => true],
         );
     }
 
@@ -133,6 +133,7 @@ final class ProjectsRawService implements ProjectsRawContract
      * @api
      *
      * List the Projects in the team that owns the access token, with each Project's name, slug, default Storage, and Asset defaults.
+     * With a Project token, the list contains only that token's Project.
      *
      * @param RequestOpts|null $requestOptions
      *
@@ -149,7 +150,6 @@ final class ProjectsRawService implements ProjectsRawContract
             path: 'projects',
             options: $requestOptions,
             convert: ProjectListResponse::class,
-            security: ['teamAccessToken' => true],
         );
     }
 
