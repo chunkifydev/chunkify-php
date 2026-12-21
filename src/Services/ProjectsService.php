@@ -68,6 +68,7 @@ final class ProjectsService implements ProjectsContract
      * @api
      *
      * Retrieve a Project in your team by its ID, including its name, slug, default Storage, Asset defaults, and default Workflow.
+     * A Project token can read only its own Project.
      *
      * @param string $projectID Project Id
      * @param RequestOpts|null $requestOptions
@@ -125,6 +126,7 @@ final class ProjectsService implements ProjectsContract
      * @api
      *
      * List the Projects in the team that owns the access token, with each Project's name, slug, default Storage, and Asset defaults.
+     * With a Project token, the list contains only that token's Project.
      *
      * @param RequestOpts|null $requestOptions
      *
